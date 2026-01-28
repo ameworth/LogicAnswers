@@ -1,0 +1,102 @@
+\documentclass[12pt,a4paper]{report}
+
+% ------------------------------------------------------------
+% PACKAGES
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{relsize}
+\usepackage{tikz}
+
+% ------------------------------------------------------------
+% PAGE SETUP
+% ------------------------------------------------------------
+\geometry{margin=1in}
+\setstretch{1.2}
+
+% ------------------------------------------------------------
+% HEADER / FOOTER
+% ------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+
+% ------------------------------------------------------------
+% QUESTION COUNTER
+% ------------------------------------------------------------
+\newcounter{question}[chapter]
+\renewcommand{\thequestion}{\thechapter.\arabic{question}}
+
+\newenvironment{question}[1][]{%
+  \refstepcounter{question}%
+  \vspace{1em}% space before each question
+  \noindent\textbf{Question \thequestion.}%
+  \ifx&#1&%
+    % no optional argument
+  \else
+    \textbf{ #1}%
+  \fi
+  \textit
+  \quad
+}{%
+  \par\vspace{0.5em}% small space before the answer
+}
+
+% Optional "Answer" environment for clarity
+\newenvironment{answer}{%
+  \par\noindent\textbf{Answer:}\ }%
+{\par\vspace{1em}}
+
+% ------------------------------------------------------------
+% TITLE SETTINGS
+% ------------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\LARGE\bfseries}
+  {\chaptertitlename\ \thechapter}{0.5em}{\huge}
+\titlespacing*{\chapter}{0pt}{-5pt}{20pt}
+
+% ------------------------------------------------------------
+% DOCUMENT START
+% ------------------------------------------------------------
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+  \centering
+  {\Huge \bfseries Answers to Lecture Exercises \\[1em]}
+  {\large MATH0037: Logic \\[0.5em]}
+  {\large Last Updated: \today \\[2em]}
+  \vfill
+  {\large Author: Archie Worth\footnote{archie.worth.23@ucl.ac.uk}\footnote{ameworth.org}}
+\end{titlepage}
+
+% Table of Contents
+\tableofcontents
+\clearpage
+
+% ------------------------------------------------------------
+% INTRODUCTION (not numbered)
+% ------------------------------------------------------------
+\chapter*{Apologia}
+\addcontentsline{toc}{chapter}{Apologia}
+
+This document contains worked answers and notes corresponding to the lecture notes of MATH0037: Logic, as taught by Dr. Samuel Coskey in 2025, written by a student taking the class. A lot of the answers given will focus more on getting the `spirit' of the question correct, rather than stressing technical details of the proofs.\\
+
+\noindent I've tried my best to check them all, but please note that these answers are \textbf{not} officially endorsed, so expect about $\lceil n/2 \rceil$ to be actually correct. Please email me with any mistakes you find. \\
+
+
+\vspace{1cm}
+\noindent London, England\hfill Archie 
+\clearpage
+
+\end{document}
